@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMaster - Advanced E-Learning Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .course-card {
+            transition: all 0.3s ease;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .notification-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .certificate-bg {
+            background-image: url('https://picsum.photos/seed/certificate/1200/800.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .certificate-overlay {
+            background: rgba(255, 255, 255, 0.9);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .sidebar-item {
+            transition: all 0.2s ease;
+        }
+        
+        .sidebar-item:hover {
+            background-color: rgba(99, 102, 241, 0.1);
+            border-left: 3px solid #6366f1;
+            padding-left: 13px;
+        }
+        
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-option:hover {
+            background-color: #f3f4f6;
+            transform: translateX(5px);
+        }
+        
+        .quiz-option.selected {
+            background-color: #e0e7ff;
+            border-color: #6366f1;
+        }
+        
+        .quiz-option.correct {
+            background-color: #d1fae5;
+            border-color: #10b981;
+        }
+        
+        .quiz-option.incorrect {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+        }
+        
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .portfolio-card {
+            transition: all 0.3s ease;
+        }
+        
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .chat-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chat-widget {
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: scale(0);
+            opacity: 0;
+            transition: all 0.3s ease;
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+        }
+        
+        .chat-widget.active {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f9fafb;
+        }
+        
+        .chat-input-container {
+            padding: 15px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+        }
+        
+        .chat-input {
+            flex: 1;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 8px 15px;
+            outline: none;
+        }
+        
+        .chat-send-btn {
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            margin-left: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .chat-bubble {
+            max-width: 70%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            margin-bottom: 10px;
+            word-wrap: break-word;
+        }
+        
+        .chat-bubble.sent {
+            background: #6366f1;
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        
+        .chat-bubble.received {
+            background: #e5e7eb;
+            color: #1f2937;
+            align-self: flex-start;
+        }
+        
+        .chat-timestamp {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 5px;
+        }
+        
+        .chat-fab {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .chat-fab:hover {
+            transform: scale(1.1);
+        }
+        
+        .support-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 24px;
+            height: 24px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            border: 2px solid white;
+        }
+        
+        .class-card {
+            transition: all 0.3s ease;
+        }
+        
+        .class-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .student-card {
+            transition: all 0.3s ease;
+        }
+        
+        .student-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .earning-card {
+            transition: all 0.3s ease;
+        }
+        
+        .earning-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .notification-dropdown {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            margin-top: 10px;
+            width: 350px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            z-index: 50;
+            overflow: hidden;
+            transform: scale(0.95);
+            opacity: 0;
+            transition: all 0.2s ease;
+            visibility: hidden;
+        }
+        
+        .notification-dropdown.active {
+            transform: scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .notification-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f3f4f6;
+            transition: background-color 0.2s ease;
+        }
+        
+        .notification-item:hover {
+            background-color: #f9fafb;
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 4px;
+        }
+        
+        .notification-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #1f2937;
+        }
+        
+        .notification-time {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+        
+        .notification-message {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+        
+        .notification-type {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+        
+        .notification-type.upgrade {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .notification-type.info {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .notification-type.success {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .notification-type.warning {
+            background-color: #fed7aa;
+            color: #9a3412;
+        }
+        
+        .account-switcher {
+            position: absolute;
+            left: 0;
+            top: 100%;
+            margin-top: 10px;
+            width: 220px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            z-index: 50;
+            overflow: hidden;
+            transform: scale(0.95);
+            opacity: 0;
+            transition: all 0.2s ease;
+            visibility: hidden;
+        }
+        
+        .account-switcher.active {
+            transform: scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .account-option {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .account-option:hover {
+            background-color: #f9fafb;
+        }
+        
+        .account-option-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: white;
+        }
+        
+        .account-option-icon.student {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        }
+        
+        .account-option-icon.mentor {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .account-option-details {
+            flex: 1;
+        }
+        
+        .account-option-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: #1f2937;
+        }
+        
+        .account-option-email {
+            font-size: 12px;
+            color: #6b7280;
+        }
+        
+        .account-option-current {
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background-color: #dbeafe;
+            color: #1e40af;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container bg-gradient-to-br from-indigo-500 to-purple-600">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+            <div class="p-8">
+                <div class="flex justify-center mb-8">
+                    <div class="w-20 h-20 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Welcome to EduMaster</h2>
+                
+                <!-- Account Type Selector -->
+                <div class="flex mb-6 bg-gray-100 rounded-lg p-1">
+                    <button id="studentTab" class="flex-1 py-2 px-4 rounded-md bg-white shadow-sm text-indigo-600 font-medium transition">
+                        Student
+                    </button>
+                    <button id="mentorTab" class="flex-1 py-2 px-4 rounded-md text-gray-600 font-medium transition">
+                        Mentor
+                    </button>
+                </div>
+                
+                <!-- Student Login Form -->
+                <form id="studentLoginForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-envelope text-gray-400"></i>
+                            </div>
+                            <input type="email" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="student@example.com">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-lock text-gray-400"></i>
+                            </div>
+                            <input type="password" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="••••••••">
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="remember" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                            <label for="remember" class="ml-2 block text-sm text-gray-700">Remember me</label>
+                        </div>
+                        <a href="#" class="text-sm text-indigo-600 hover:text-indigo-500">Forgot password?</a>
+                    </div>
+                    
+                    <button type="button" id="studentLoginBtn" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition font-medium">
+                        Sign In as Student
+                    </button>
+                    
+                    <div class="text-center mt-4">
+                        <span class="text-sm text-gray-600">Don't have an account?</span>
+                        <a href="#" class="text-sm text-indigo-600 hover:text-indigo-500 font-medium ml-1">Sign up</a>
+                    </div>
+                </form>
+                
+                <!-- Mentor Login Form (Hidden by default) -->
+                <form id="mentorLoginForm" class="space-y-4 hidden">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-envelope text-gray-400"></i>
+                            </div>
+                            <input type="email" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="mentor@example.com">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-lock text-gray-400"></i>
+                            </div>
+                            <input type="password" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="••••••••">
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="rememberMentor" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                            <label for="rememberMentor" class="ml-2 block text-sm text-gray-700">Remember me</label>
+                        </div>
+                        <a href="#" class="text-sm text-indigo-600 hover:text-indigo-500">Forgot password?</a>
+                    </div>
+                    
+                    <button type="button" id="mentorLoginBtn" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition font-medium">
+                        Sign In as Mentor
+                    </button>
+                    
+                    <div class="text-center mt-4">
+                        <span class="text-sm text-gray-600">Don't have an account?</span>
+                        <a href="#" class="text-sm text-indigo-600 hover:text-indigo-500 font-medium ml-1">Apply to teach</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main App (Hidden by default) -->
+    <div id="mainApp" class="hidden">
+        <!-- Header -->
+        <header class="bg-white shadow-sm sticky top-0 z-40 glass-effect">
+            <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <button id="sidebarToggle" class="lg:hidden text-gray-600 hover:text-indigo-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-white"></i>
+                        </div>
+                        <h1 class="text-xl font-bold text-gray-800">EduMaster</h1>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center bg-gray-100 rounded-lg px-3 py-2 w-64">
+                        <i class="fas fa-search text-gray-400 mr-2"></i>
+                        <input type="text" placeholder="Search courses..." class="bg-transparent outline-none text-sm w-full">
+                    </div>
+                    
+                    <div class="relative">
+                        <button id="notificationBtn" class="text-gray-600 hover:text-indigo-600 relative">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center notification-badge">5</span>
+                        </button>
+                        
+                        <!-- Notifications Dropdown -->
+                        <div id="notificationDropdown" class="notification-dropdown">
+                            <div class="p-4 border-b">
+                                <h3 class="font-semibold text-gray-800">Notifications</h3>
+                            </div>
+                            <div class="max-h-80 overflow-y-auto">
+                                <!-- Upgrade Notification -->
+                                <div class="notification-item">
+                                    <div class="notification-header">
+                                        <div class="notification-title">Upgrade to Pro</div>
+                                        <div class="notification-time">Just now</div>
+                                    </div>
+                                    <div class="notification-message">Unlock all courses and get exclusive features with our Pro plan. Limited time offer: 30% off!</div>
+                                    <div class="notification-type upgrade">UPGRADE</div>
+                                </div>
+                                
+                                <!-- Course Update Notification -->
+                                <div class="notification-item">
+                                    <div class="notification-header">
+                                        <div class="notification-title">Course Updated</div>
+                                        <div class="notification-time">2 hours ago</div>
+                                    </div>
+                                    <div class="notification-message">Advanced JavaScript course has been updated with new content.</div>
+                                    <div class="notification-type info">INFO</div>
+                                </div>
+                                
+                                <!-- Achievement Notification -->
+                                <div class="notification-item">
+                                    <div class="notification-header">
+                                        <div class="notification-title">New Achievement</div>
+                                        <div class="notification-time">Yesterday</div>
+                                    </div>
+                                    <div class="notification-message">You've earned the "Fast Learner" badge for completing 5 lessons in one day!</div>
+                                    <div class="notification-type success">ACHIEVEMENT</div>
+                                </div>
+                                
+                                <!-- Class Reminder -->
+                                <div class="notification-item">
+                                    <div class="notification-header">
+                                        <div class="notification-title">Class Reminder</div>
+                                        <div class="notification-time">2 days ago</div>
+                                    </div>
+                                    <div class="notification-message">React Hooks Live Workshop starts in 2 days. Don't forget to join!</div>
+                                    <div class="notification-type warning">REMINDER</div>
+                                </div>
+                                
+                                <!-- Certificate Notification -->
+                                <div class="notification-item">
+                                    <div class="notification-header">
+                                        <div class="notification-title">Certificate Earned</div>
+                                        <div class="notification-time">3 days ago</div>
+                                    </div>
+                                    <div class="notification-message">Congratulations! You've earned a certificate for completing HTML5 & CSS3.</div>
+                                    <div class="notification-type success">CERTIFICATE</div>
+                                </div>
+                            </div>
+                            <div class="p-3 border-t text-center">
+                                <button class="text-sm text-indigo-600 hover:text-indigo-700 font-medium">View All Notifications</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <button id="profileDropdown" class="flex items-center space-x-2 text-gray-700 hover:text-indigo-600">
+                            <img src="https://picsum.photos/seed/user1/40/40.jpg" alt="Profile" class="w-8 h-8 rounded-full">
+                            <span class="hidden md:block text-sm font-medium" id="userRole">Student</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div id="profileMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden z-50">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-user mr-2"></i> My Profile
+                            </a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-cog mr-2"></i> Settings
+                            </a>
+                            <a href="#" id="accountSwitcher" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-exchange-alt mr-2"></i> Switch Account
+                            </a>
+                            <a href="#" id="logoutBtn" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                            </a>
+                        </div>
+                        
+                        <!-- Account Switcher Dropdown -->
+                        <div id="accountSwitcherDropdown" class="account-switcher">
+                            <div class="p-3 border-b">
+                                <h3 class="font-semibold text-gray-800">Switch Account</h3>
+                            </div>
+                            <div class="account-option">
+                                <div class="account-option-icon student">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <div class="account-option-details">
+                                    <div class="account-option-name">Student Account</div>
+                                    <div class="account-option-email">john.doe@example.com</div>
+                                </div>
+                                <div class="account-option-current">CURRENT</div>
+                            </div>
+                            <div class="account-option">
+                                <div class="account-option-icon mentor">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                </div>
+                                <div class="account-option-details">
+                                    <div class="account-option-name">Mentor Account</div>
+                                    <div class="account-option-email">sarah.smith@example.com</div>
+                                </div>
+                            </div>
+                            <div class="p-3 border-t">
+                                <button class="w-full bg-indigo-600 text-white py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                                    <i class="fas fa-plus mr-2"></i> Add New Account
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="flex">
+            <!-- Student Sidebar -->
+            <aside id="studentSidebar" class="w-64 bg-white h-screen sticky top-16 shadow-lg transform -translate-x-full lg:translate-x-0 transition-transform duration-300 z-30">
+                <nav class="p-4 space-y-2">
+                    <a href="#" data-page="dashboard" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-home w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" data-page="courses" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-book w-5"></i>
+                        <span>My Courses</span>
+                    </a>
+                    <a href="#" data-page="explore" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-compass w-5"></i>
+                        <span>Explore</span>
+                    </a>
+                    <a href="#" data-page="history" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-history w-5"></i>
+                        <span>Learning History</span>
+                    </a>
+                    <a href="#" data-page="certificates" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-certificate w-5"></i>
+                        <span>Certificates</span>
+                    </a>
+                    <a href="#" data-page="achievements" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-trophy w-5"></i>
+                        <span>Achievements</span>
+                    </a>
+                    <a href="#" data-page="discussions" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-comments w-5"></i>
+                        <span>Discussions</span>
+                    </a>
+                    <a href="#" data-page="calendar" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-calendar-alt w-5"></i>
+                        <span>Calendar</span>
+                    </a>
+                </nav>
+                
+                <div class="absolute bottom-0 left-0 right-0 p-4 border-t">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg p-4 text-white">
+                        <h3 class="font-semibold mb-1">Upgrade to Pro</h3>
+                        <p class="text-xs mb-3">Unlock all courses and features</p>
+                        <button class="bg-white text-indigo-600 text-sm font-medium px-3 py-1 rounded-md hover:bg-gray-100">
+                            Upgrade Now
+                        </button>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- Mentor Sidebar -->
+            <aside id="mentorSidebar" class="w-64 bg-white h-screen sticky top-16 shadow-lg transform -translate-x-full lg:translate-x-0 transition-transform duration-300 z-30 hidden">
+                <nav class="p-4 space-y-2">
+                    <a href="#" data-page="mentorDashboard" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-home w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" data-page="myCourses" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-chalkboard-teacher w-5"></i>
+                        <span>My Courses</span>
+                    </a>
+                    <a href="#" data-page="students" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-users w-5"></i>
+                        <span>Students</span>
+                    </a>
+                    <a href="#" data-page="earnings" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-dollar-sign w-5"></i>
+                        <span>Earnings</span>
+                    </a>
+                    <a href="#" data-page="mentorCalendar" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-calendar-alt w-5"></i>
+                        <span>Schedule</span>
+                    </a>
+                    <a href="#" data-page="messages" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-envelope w-5"></i>
+                        <span>Messages</span>
+                    </a>
+                    <a href="#" data-page="portfolio" class="sidebar-item flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-700 hover:text-indigo-600">
+                        <i class="fas fa-briefcase w-5"></i>
+                        <span>Company Portfolio</span>
+                    </a>
+                </nav>
+                
+                <div class="absolute bottom-0 left-0 right-0 p-4 border-t">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-600 rounded-lg p-4 text-white">
+                        <h3 class="font-semibold mb-1">Create New Course</h3>
+                        <p class="text-xs mb-3">Share your knowledge with students</p>
+                        <button class="bg-white text-green-600 text-sm font-medium px-3 py-1 rounded-md hover:bg-gray-100">
+                            Create Course
+                        </button>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- Main Content -->
+            <main class="flex-1 p-4 lg:p-8">
+                <!-- Student Dashboard -->
+                <div id="dashboard" class="page-content">
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">Welcome back, John!</h2>
+                        <p class="text-gray-600">Continue your learning journey</p>
+                    </div>
+                    
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-book-open text-indigo-600"></i>
+                                </div>
+                                <span class="text-xs text-gray-500">This month</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">12</h3>
+                            <p class="text-sm text-gray-600">Courses in Progress</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-clock text-green-600"></i>
+                                </div>
+                                <span class="text-xs text-gray-500">Total</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">48h</h3>
+                            <p class="text-sm text-gray-600">Learning Time</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-certificate text-purple-600"></i>
+                                </div>
+                                <span class="text-xs text-gray-500">Earned</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">8</h3>
+                            <p class="text-sm text-gray-600">Certificates</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-fire text-yellow-600"></i>
+                                </div>
+                                <span class="text-xs text-gray-500">Current</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">15</h3>
+                            <p class="text-sm text-gray-600">Day Streak</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Continue Learning -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Continue Learning</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="bg-white rounded-xl overflow-hidden shadow-sm course-card">
+                                <div class="h-40 bg-gradient-to-r from-blue-500 to-indigo-600 relative">
+                                    <img src="https://picsum.photos/seed/course1/400/200.jpg" alt="Course" class="w-full h-full object-cover opacity-80">
+                                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+                                        <h4 class="text-white font-semibold">Advanced JavaScript</h4>
+                                    </div>
+                                </div>
+                                <div class="p-4">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="text-xs text-gray-500">Progress</span>
+                                        <span class="text-xs font-semibold text-indigo-600">75%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                                        <div class="bg-indigo-600 h-2 rounded-full" style="width: 75%"></div>
+                                    </div>
+                                    <button class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition">
+                                        Continue
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl overflow-hidden shadow-sm course-card">
+                                <div class="h-40 bg-gradient-to-r from-green-500 to-teal-600 relative">
+                                    <img src="https://picsum.photos/seed/course2/400/200.jpg" alt="Course" class="w-full h-full object-cover opacity-80">
+                                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+                                        <h4 class="text-white font-semibold">UI/UX Design Fundamentals</h4>
+                                    </div>
+                                </div>
+                                <div class="p-4">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="text-xs text-gray-500">Progress</span>
+                                        <span class="text-xs font-semibold text-indigo-600">45%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                                        <div class="bg-indigo-600 h-2 rounded-full" style="width: 45%"></div>
+                                    </div>
+                                    <button class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition">
+                                        Continue
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl overflow-hidden shadow-sm course-card">
+                                <div class="h-40 bg-gradient-to-r from-purple-500 to-pink-600 relative">
+                                    <img src="https://picsum.photos/seed/course3/400/200.jpg" alt="Course" class="w-full h-full object-cover opacity-80">
+                                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+                                        <h4 class="text-white font-semibold">Data Science Basics</h4>
+                                    </div>
+                                </div>
+                                <div class="p-4">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="text-xs text-gray-500">Progress</span>
+                                        <span class="text-xs font-semibold text-indigo-600">90%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                                        <div class="bg-indigo-600 h-2 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                    <button class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition">
+                                        Continue
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Certificates -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-semibold text-gray-800">Recent Certificates</h3>
+                            <a href="#" data-page="certificates" class="text-sm text-indigo-600 hover:text-indigo-700">View All</a>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="border rounded-lg p-4 hover:shadow-md transition">
+                                <div class="flex items-center space-x-3 mb-3">
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-certificate text-yellow-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-gray-800">HTML5 & CSS3</h4>
+                                        <p class="text-xs text-gray-500">Completed Oct 15, 2023</p>
+                                    </div>
+                                </div>
+                                <button class="w-full border border-gray-300 text-gray-700 py-1 rounded text-sm hover:bg-gray-50 transition">
+                                    View Certificate
+                                </button>
+                            </div>
+                            
+                            <div class="border rounded-lg p-4 hover:shadow-md transition">
+                                <div class="flex items-center space-x-3 mb-3">
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-certificate text-yellow-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-gray-800">Python Basics</h4>
+                                        <p class="text-xs text-gray-500">Completed Sep 28, 2023</p>
+                                    </div>
+                                </div>
+                                <button class="w-full border border-gray-300 text-gray-700 py-1 rounded text-sm hover:bg-gray-50 transition">
+                                    View Certificate
+                                </button>
+                            </div>
+                            
+                            <div class="border rounded-lg p-4 hover:shadow-md transition">
+                                <div class="flex items-center space-x-3 mb-3">
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-certificate text-yellow-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-gray-800">React Fundamentals</h4>
+                                        <p class="text-xs text-gray-500">Completed Aug 12, 2023</p>
+                                    </div>
+                                </div>
+                                <button class="w-full border border-gray-300 text-gray-700 py-1 rounded text-sm hover:bg-gray-50 transition">
+                                    View Certificate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mentor Dashboard -->
+                <div id="mentorDashboard" class="page-content hidden">
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">Welcome back, Sarah!</h2>
+                        <p class="text-gray-600">Track your teaching performance and student engagement</p>
+                    </div>
+                    
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-chalkboard-teacher text-indigo-600"></i>
+                                </div>
+                                <span class="text-xs text-gray-500">Active</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">6</h3>
+                            <p class="text-sm text-gray-600">Courses</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-users text-green-600"></i>
+                                </div>
+                                <span class="text-xs text-gray-500">Total</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">1,248</h3>
+                            <p class="text-sm text-gray-600">Students</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-star text-purple-600"></i>
+                                </div>
+                                <span class="text-xs text-gray-500">Average</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">4.8</h3>
+                            <p class="text-sm text-gray-600">Rating</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-dollar-sign text-yellow-600"></i>
+                                </div>
+                                <span class="text-xs text-gray-500">This month</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">$3,842</h3>
+                            <p class="text-sm text-gray-600">Earnings</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Performance Chart -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm mb-8">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Student Engagement</h3>
+                        <canvas id="mentorChart" height="100"></canvas>
+                    </div>
+                    
+                    <!-- Recent Student Activity -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Recent Student Activity</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between pb-4 border-b">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://picsum.photos/seed/student1/40/40.jpg" alt="Student" class="w-10 h-10 rounded-full">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Alex Johnson completed "JavaScript Arrays" quiz</p>
+                                        <p class="text-sm text-gray-500">Advanced JavaScript • 2 hours ago</p>
+                                    </div>
+                                </div>
+                                <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">Score: 9/10</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between pb-4 border-b">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://picsum.photos/seed/student2/40/40.jpg" alt="Student" class="w-10 h-10 rounded-full">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Emma Davis enrolled in "UI/UX Design Fundamentals"</p>
+                                        <p class="text-sm text-gray-500">New Student • 5 hours ago</p>
+                                    </div>
+                                </div>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">New</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://picsum.photos/seed/student3/40/40.jpg" alt="Student" class="w-10 h-10 rounded-full">
+                                    <div>
+                                        <p class="font-medium text-gray-800">Michael Chen left a 5-star review</p>
+                                        <p class="text-sm text-gray-500">Data Science Basics • Yesterday</p>
+                                    </div>
+                                </div>
+                                <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded">Review</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Courses Page -->
+                <div id="courses" class="page-content hidden">
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">My Courses</h2>
+                        <p class="text-gray-600">Track your enrolled courses and progress</p>
+                    </div>
+                    
+                    <!-- Course Tabs -->
+                    <div class="bg-white rounded-xl shadow-sm mb-6">
+                        <div class="flex border-b">
+                            <button class="tab-btn px-6 py-3 font-medium text-indigo-600 border-b-2 border-indigo-600" data-tab="inProgress">
+                                In Progress (5)
+                            </button>
+                            <button class="tab-btn px-6 py-3 font-medium text-gray-600 hover:text-indigo-600" data-tab="completed">
+                                Completed (8)
+                            </button>
+                            <button class="tab-btn px-6 py-3 font-medium text-gray-600 hover:text-indigo-600" data-tab="bookmarked">
+                                Bookmarked (12)
+                            </button>
+                        </div>
+                        
+                        <!-- In Progress Tab -->
+                        <div id="inProgress" class="tab-content active p-6">
+                            <div class="space-y-4">
+                                <div class="flex flex-col md:flex-row gap-4 p-4 border rounded-lg hover:shadow-md transition">
+                                    <img src="https://picsum.photos/seed/js-course/200/150.jpg" alt="Course" class="w-full md:w-48 h-32 object-cover rounded-lg">
+                                    <div class="flex-1">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <div>
+                                                <h4 class="text-lg font-semibold text-gray-800">Advanced JavaScript Patterns</h4>
+                                                <p class="text-sm text-gray-600 mb-2">Master advanced JavaScript concepts and design patterns</p>
+                                            </div>
+                                            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded">In Progress</span>
+                                        </div>
+                                        <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+                                            <span><i class="fas fa-clock mr-1"></i> 12 hours left</span>
+                                            <span><i class="fas fa-book mr-1"></i> 24 lessons</span>
+                                            <span><i class="fas fa-signal mr-1"></i> Intermediate</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                                            <div class="bg-indigo-600 h-2 rounded-full" style="width: 65%"></div>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-xs text-gray-500">65% Complete</span>
+                                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                                                Continue Learning
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex flex-col md:flex-row gap-4 p-4 border rounded-lg hover:shadow-md transition">
+                                    <img src="https://picsum.photos/seed/react-course/200/150.jpg" alt="Course" class="w-full md:w-48 h-32 object-cover rounded-lg">
+                                    <div class="flex-1">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <div>
+                                                <h4 class="text-lg font-semibold text-gray-800">React Complete Guide</h4>
+                                                <p class="text-sm text-gray-600 mb-2">Build powerful, fast, user-friendly web apps with React</p>
+                                            </div>
+                                            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded">In Progress</span>
+                                        </div>
+                                        <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+                                            <span><i class="fas fa-clock mr-1"></i> 8 hours left</span>
+                                            <span><i class="fas fa-book mr-1"></i> 32 lessons</span>
+                                            <span><i class="fas fa-signal mr-1"></i> Intermediate</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                                            <div class="bg-indigo-600 h-2 rounded-full" style="width: 40%"></div>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-xs text-gray-500">40% Complete</span>
+                                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                                                Continue Learning
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Completed Tab -->
+                        <div id="completed" class="tab-content p-6">
+                            <div class="space-y-4">
+                                <div class="flex flex-col md:flex-row gap-4 p-4 border rounded-lg hover:shadow-md transition">
+                                    <img src="https://picsum.photos/seed/html-course/200/150.jpg" alt="Course" class="w-full md:w-48 h-32 object-cover rounded-lg">
+                                    <div class="flex-1">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <div>
+                                                <h4 class="text-lg font-semibold text-gray-800">HTML5 & CSS3 Fundamentals</h4>
+                                                <p class="text-sm text-gray-600 mb-2">Master the building blocks of web development</p>
+                                            </div>
+                                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">Completed</span>
+                                        </div>
+                                        <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+                                            <span><i class="fas fa-calendar mr-1"></i> Completed on Oct 15, 2023</span>
+                                            <span><i class="fas fa-trophy mr-1"></i> Certificate earned</span>
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                                                <i class="fas fa-certificate mr-1"></i> View Certificate
+                                            </button>
+                                            <button class="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-50 transition">
+                                                <i class="fas fa-redo mr-1"></i> Review Course
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Bookmarked Tab -->
+                        <div id="bookmarked" class="tab-content p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <div class="border rounded-lg overflow-hidden hover:shadow-md transition">
+                                    <img src="https://picsum.photos/seed/python-course/400/200.jpg" alt="Course" class="w-full h-40 object-cover">
+                                    <div class="p-4">
+                                        <h4 class="font-semibold text-gray-800 mb-1">Python for Data Science</h4>
+                                        <p class="text-sm text-gray-600 mb-3">Learn Python programming for data analysis</p>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-sm font-semibold text-indigo-600">$49.99</span>
+                                            <button class="text-red-500 hover:text-red-600">
+                                                <i class="fas fa-bookmark"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- My Courses (Mentor) -->
+                <div id="myCourses" class="page-content hidden">
+                    <div class="mb-8 flex justify-between items-center">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800 mb-2">My Courses</h2>
+                            <p class="text-gray-600">Manage your courses and track student progress</p>
+                        </div>
+                        <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+                            <i class="fas fa-plus mr-2"></i> Create New Course
+                        </button>
+                    </div>
+                    
+                    <!-- Course List -->
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+                            <div class="p-6">
+                                <div class="flex flex-col md:flex-row gap-4">
+                                    <img src="https://picsum.photos/seed/mentor-course1/200/150.jpg" alt="Course" class="w-full md:w-48 h-32 object-cover rounded-lg">
+                                    <div class="flex-1">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <div>
+                                                <h4 class="text-lg font-semibold text-gray-800">Advanced JavaScript Patterns</h4>
+                                                <p class="text-sm text-gray-600 mb-2">Master advanced JavaScript concepts and design patterns</p>
+                                            </div>
+                                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">Published</span>
+                                        </div>
+                                        <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+                                            <span><i class="fas fa-users mr-1"></i> 342 students</span>
+                                            <span><i class="fas fa-star mr-1"></i> 4.8 rating</span>
+                                            <span><i class="fas fa-dollar-sign mr-1"></i> $89.99</span>
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                                                <i class="fas fa-edit mr-1"></i> Edit
+                                            </button>
+                                            <button class="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-50 transition">
+                                                <i class="fas fa-chart-bar mr-1"></i> Analytics
+                                            </button>
+                                            <button class="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-50 transition">
+                                                <i class="fas fa-users mr-1"></i> Students
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+                            <div class="p-6">
+                                <div class="flex flex-col md:flex-row gap-4">
+                                    <img src="https://picsum.photos/seed/mentor-course2/200/150.jpg" alt="Course" class="w-full md:w-48 h-32 object-cover rounded-lg">
+                                    <div class="flex-1">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <div>
+                                                <h4 class="text-lg font-semibold text-gray-800">UI/UX Design Fundamentals</h4>
+                                                <p class="text-sm text-gray-600 mb-2">Learn the principles of user interface and user experience design</p>
+                                            </div>
+                                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">Published</span>
+                                        </div>
+                                        <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+                                            <span><i class="fas fa-users mr-1"></i> 215 students</span>
+                                            <span><i class="fas fa-star mr-1"></i> 4.9 rating</span>
+                                            <span><i class="fas fa-dollar-sign mr-1"></i> $79.99</span>
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                                                <i class="fas fa-edit mr-1"></i> Edit
+                                            </button>
+                                            <button class="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-50 transition">
+                                                <i class="fas fa-chart-bar mr-1"></i> Analytics
+                                            </button>
+                                            <button class="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-50 transition">
+                                                <i class="fas fa-users mr-1"></i> Students
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Students Page -->
+                <div id="students" class="page-content hidden">
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">Students</h2>
+                        <p class="text-gray-600">View and manage your students</p>
+                    </div>
+                    
+                    <!-- Search and Filter -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm mb-6">
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div class="flex-1">
+                                <div class="relative">
+                                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                    <input type="text" placeholder="Search students..." class="w-full pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:border-indigo-500">
+                                </div>
+                            </div>
+                            <select class="px-4 py-2 border rounded-lg focus:outline-none focus:border-indigo-500">
+                                <option>All Courses</option>
+                                <option>Advanced JavaScript Patterns</option>
+                                <option>UI/UX Design Fundamentals</option>
+                                <option>Data Science Basics</option>
+                            </select>
+                            <select class="px-4 py-2 border rounded-lg focus:outline-none focus:border-indigo-500">
+                                <option>All Status</option>
+                                <option>Active</option>
+                                <option>Completed</option>
+                                <option>Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Student List -->
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Student</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Course</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Progress</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Activity</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr class="hover:bg-gray-50 student-card">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <img src="https://picsum.photos/seed/student4/40/40.jpg" alt="Student" class="w-10 h-10 rounded-full mr-3">
+                                                <div>
+                                                    <div class="text-sm font-medium text-gray-900">Alex Johnson</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">alex.johnson@example.com</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Advanced JavaScript</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="w-full bg-gray-200 rounded-full h-2 mr-2">
+                                                    <div class="bg-indigo-600 h-2 rounded-full" style="width: 75%"></div>
+                                                </div>
+                                                <span class="text-sm text-gray-500">75%</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2 hours ago</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                            <button class="text-indigo-600 hover:text-indigo-900 mr-3">View</button>
+                                            <button class="text-indigo-600 hover:text-indigo-900">Message</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 student-card">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <img src="https://picsum.photos/seed/student5/40/40.jpg" alt="Student" class="w-10 h-10 rounded-full mr-3">
+                                                <div>
+                                                    <div class="text-sm font-medium text-gray-900">Emma Davis</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">emma.davis@example.com</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">UI/UX Design</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="w-full bg-gray-200 rounded-full h-2 mr-2">
+                                                    <div class="bg-indigo-600 h-2 rounded-full" style="width: 45%"></div>
+                                                </div>
+                                                <span class="text-sm text-gray-500">45%</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5 hours ago</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                            <button class="text-indigo-600 hover:text-indigo-900 mr-3">View</button>
+                                            <button class="text-indigo-600 hover:text-indigo-900">Message</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 student-card">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <img src="https://picsum.photos/seed/student6/40/40.jpg" alt="Student" class="w-10 h-10 rounded-full mr-3">
+                                                <div>
+                                                    <div class="text-sm font-medium text-gray-900">Michael Chen</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">michael.chen@example.com</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Data Science Basics</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="w-full bg-gray-200 rounded-full h-2 mr-2">
+                                                    <div class="bg-indigo-600 h-2 rounded-full" style="width: 90%"></div>
+                                                </div>
+                                                <span class="text-sm text-gray-500">90%</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Yesterday</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                            <button class="text-indigo-600 hover:text-indigo-900 mr-3">View</button>
+                                            <button class="text-indigo-600 hover:text-indigo-900">Message</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 student-card">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <img src="https://picsum.photos/seed/student7/40/40.jpg" alt="Student" class="w-10 h-10 rounded-full mr-3">
+                                                <div>
+                                                    <div class="text-sm font-medium text-gray-900">Sarah Wilson</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">sarah.wilson@example.com</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Advanced JavaScript</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="w-full bg-gray-200 rounded-full h-2 mr-2">
+                                                    <div class="bg-indigo-600 h-2 rounded-full" style="width: 100%"></div>
+                                                </div>
+                                                <span class="text-sm text-gray-500">100%</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3 days ago</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                            <button class="text-indigo-600 hover:text-indigo-900 mr-3">View</button>
+                                            <button class="text-indigo-600 hover:text-indigo-900">Message</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 student-card">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <img src="https://picsum.photos/seed/student8/40/40.jpg" alt="Student" class="w-10 h-10 rounded-full mr-3">
+                                                <div>
+                                                    <div class="text-sm font-medium text-gray-900">David Lee</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">david.lee@example.com</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">UI/UX Design</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="w-full bg-gray-200 rounded-full h-2 mr-2">
+                                                    <div class="bg-indigo-600 h-2 rounded-full" style="width: 30%"></div>
+                                                </div>
+                                                <span class="text-sm text-gray-500">30%</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1 week ago</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                            <button class="text-indigo-600 hover:text-indigo-900 mr-3">View</button>
+                                            <button class="text-indigo-600 hover:text-indigo-900">Message</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <div class="px-6 py-3 bg-gray-50 flex items-center justify-between">
+                            <div class="text-sm text-gray-700">
+                                Showing <span class="font-medium">1</span> to <span class="font-medium">5</span> of <span class="font-medium">24</span> results
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-500 hover:bg-gray-100">
+                                    Previous
+                                </button>
+                                <button class="px-3 py-1 bg-indigo-600 text-white rounded-md text-sm">1</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-100">2</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-100">3</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-100">4</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-100">5</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-100">
+                                    Next
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Earnings Page -->
+                <div id="earnings" class="page-content hidden">
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">Earnings</h2>
+                        <p class="text-gray-600">Track your earnings and payment history</p>
+                    </div>
+                    
+                    <!-- Earnings Summary -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-xl p-6 shadow-sm earning-card">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-dollar-sign text-green-600"></i>
+                                </div>
+                                <span class="text-xs text-gray-500">This Month</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">$3,842</h3>
+                            <p class="text-sm text-gray-600">Total Earnings</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-6 shadow-sm earning-card">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-chart-line text-blue-600"></i>
+                                </div>
+                                <span class="text-xs text-gray-500">Change</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">+12.5%</h3>
+                            <p class="text-sm text-gray-600">vs Last Month</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-6 shadow-sm earning-card">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-users text-purple-600"></i>
+                                </div>
+                                <span class="text-xs text-gray-500">This Month</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">48</h3>
+                            <p class="text-sm text-gray-600">New Students</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-6 shadow-sm earning-card">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-piggy-bank text-yellow-600"></i>
+                                </div>
+                                <span class="text-xs text-gray-500">Total</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">$28,450</h3>
+                            <p class="text-sm text-gray-600">Lifetime Earnings</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Earnings Chart -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm mb-8">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-semibold text-gray-800">Earnings Overview</h3>
+                            <div class="flex items-center space-x-2">
+                                <button class="px-3 py-1 bg-indigo-600 text-white rounded-md text-sm">Monthly</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-100">Weekly</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-100">Daily</button>
+                            </div>
+                        </div>
+                        <canvas id="earningsChart" height="100"></canvas>
+                    </div>
+                    
+                    <!-- Payment History -->
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b">
+                            <h3 class="text-xl font-semibold text-gray-800">Payment History</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Student</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Nov 15, 2023</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Advanced JavaScript</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Alex Johnson</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-medium">$89.99</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completed</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Nov 14, 2023</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">UI/UX Design Fundamentals</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Emma Davis</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-medium">$79.99</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completed</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Nov 12, 2023</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Data Science Basics</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Michael Chen</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-medium">$99.99</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completed</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Nov 10, 2023</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Advanced JavaScript</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Sarah Wilson</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-medium">$89.99</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completed</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Nov 8, 2023</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">UI/UX Design Fundamentals</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">David Lee</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-medium">$79.99</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pending</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <div class="px-6 py-3 bg-gray-50 flex items-center justify-between">
+                            <div class="text-sm text-gray-700">
+                                Showing <span class="font-medium">1</span> to <span class="font-medium">5</span> of <span class="font-medium">24</span> results
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-500 hover:bg-gray-100">
+                                    Previous
+                                </button>
+                                <button class="px-3 py-1 bg-indigo-600 text-white rounded-md text-sm">1</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-100">2</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-100">3</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-100">4</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-100">5</button>
+                                <button class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-100">
+                                    Next
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mentor Calendar Page -->
+                <div id="mentorCalendar" class="page-content hidden">
+                    <div class="mb-8 flex justify-between items-center">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800 mb-2">Schedule</h2>
+                            <p class="text-gray-600">Manage your class schedule and appointments</p>
+                        </div>
+                        <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+                            <i class="fas fa-plus mr-2"></i> Schedule Class
+                        </button>
+                    </div>
+                    
+                    <!-- Calendar View -->
+                    <div class="bg-white rounded-xl shadow-sm mb-6">
+                        <div class="p-6 border-b flex justify-between items-center">
+                            <h3 class="text-xl font-semibold text-gray-800">November 2023</h3>
+                            <div class="flex items-center space-x-2">
+                                <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="grid grid-cols-7 gap-2 mb-4">
+                                <div class="text-center text-sm font-medium text-gray-500 py-2">Sun</div>
+                                <div class="text-center text-sm font-medium text-gray-500 py-2">Mon</div>
+                                <div class="text-center text-sm font-medium text-gray-500 py-2">Tue</div>
+                                <div class="text-center text-sm font-medium text-gray-500 py-2">Wed</div>
+                                <div class="text-center text-sm font-medium text-gray-500 py-2">Thu</div>
+                                <div class="text-center text-sm font-medium text-gray-500 py-2">Fri</div>
+                                <div class="text-center text-sm font-medium text-gray-500 py-2">Sat</div>
+                            </div>
+                            
+                            <div class="grid grid-cols-7 gap-2">
+                                <!-- Calendar days with classes -->
+                                <div class="min-h-[100px] p-2 border rounded-lg">
+                                    <p class="text-sm font-medium mb-1">29</p>
+                                </div>
+                                <div class="min-h-[100px] p-2 border rounded-lg">
+                                    <p class="text-sm font-medium mb-1">30</p>
+                                </div>
+                                <div class="min-h-[100px] p-2 border rounded-lg">
+                                    <p class="text-sm font-medium mb-1">31</p>
+                                </div>
+                                <div class="min-h-[100px] p-2 border rounded-lg">
+                                    <p class="text-sm font-medium mb-1">1</p>
+                                    <div class="bg-blue-100 text-blue-800 text-xs p-1 rounded mb-1">React Class</div>
+                                </div>
+                                <div class="min-h-[100px] p-2 border rounded-lg">
+                                    <p class="text-sm font-medium mb-1">2</p>
+                                </div>
+                                <div class="min-h-[100px] p-2 border rounded-lg bg-indigo-50">
+                                    <p class="text-sm font-medium mb-1">3</p>
+                                    <div class="bg-green-100 text-green-800 text-xs p-1 rounded mb-1">JS Workshop</div>
+                                </div>
+                                <div class="min-h-[100px] p-2 border rounded-lg">
+                                    <p class="text-sm font-medium mb-1">4</p>
+                                </div>
+                                <div class="min-h-[100px] p-2 border rounded-lg">
+                                    <p class="text-sm font-medium mb-1">5</p>
+                                    <div class="bg-purple-100 text-purple-800 text-xs p-1 rounded mb-1">Design Study</div>
+                                </div>
+                                <div class="min-h-[100px] p-2 border rounded-lg">
+                                    <p class="text-sm font-medium mb-1">6</p>
+                                </div>
+                                <div class="min-h-[100px] p-2 border rounded-lg">
+                                    <p class="text-sm font-medium mb-1">7</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Upcoming Classes -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Upcoming Classes</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3 class-card">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-video text-blue-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-800">React Hooks Live Workshop</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Join instructor John Smith for a deep dive into React Hooks</p>
+                                    <div class="flex items-center space-x-4 mt-2 text-sm text-gray-500">
+                                        <span><i class="fas fa-calendar mr-1"></i> Nov 24, 2023</span>
+                                        <span><i class="fas fa-clock mr-1"></i> 3:00 PM - 5:00 PM</span>
+                                        <span><i class="fas fa-users mr-1"></i> 24 enrolled</span>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="bg-indigo-600 text-white px-3 py-1 rounded text-sm hover:bg-indigo-700 transition">
+                                        Start Class
+                                    </button>
+                                    <button class="border border-gray-300 text-gray-700 px-3 py-1 rounded text-sm hover:bg-gray-50 transition">
+                                        Edit
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3 class-card">
+                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-chalkboard-teacher text-green-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-800">JavaScript Advanced Concepts</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Covering closures, prototypes, and advanced patterns</p>
+                                    <div class="flex items-center space-x-4 mt-2 text-sm text-gray-500">
+                                        <span><i class="fas fa-calendar mr-1"></i> Nov 17, 2023</span>
+                                        <span><i class="fas fa-clock mr-1"></i> 4:00 PM - 6:00 PM</span>
+                                        <span><i class="fas fa-users mr-1"></i> 18 enrolled</span>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="bg-indigo-600 text-white px-3 py-1 rounded text-sm hover:bg-indigo-700 transition">
+                                        Start Class
+                                    </button>
+                                    <button class="border border-gray-300 text-gray-700 px-3 py-1 rounded text-sm hover:bg-gray-50 transition">
+                                        Edit
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3 class-card">
+                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-palette text-purple-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-800">UI/UX Design Review Session</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Review student projects and provide feedback</p>
+                                    <div class="flex items-center space-x-4 mt-2 text-sm text-gray-500">
+                                        <span><i class="fas fa-calendar mr-1"></i> Nov 19, 2023</span>
+                                        <span><i class="fas fa-clock mr-1"></i> 2:00 PM - 4:00 PM</span>
+                                        <span><i class="fas fa-users mr-1"></i> 12 enrolled</span>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="bg-indigo-600 text-white px-3 py-1 rounded text-sm hover:bg-indigo-700 transition">
+                                        Start Class
+                                    </button>
+                                    <button class="border border-gray-300 text-gray-700 px-3 py-1 rounded text-sm hover:bg-gray-50 transition">
+                                        Edit
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Messages Page -->
+                <div id="messages" class="page-content hidden">
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">Messages</h2>
+                        <p class="text-gray-600">Communicate with students and support</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Conversations List -->
+                        <div class="lg:col-span-1 bg-white rounded-xl shadow-sm overflow-hidden">
+                            <div class="p-4 border-b">
+                                <div class="relative">
+                                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                    <input type="text" placeholder="Search conversations..." class="w-full pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:border-indigo-500">
+                                </div>
+                            </div>
+                            
+                            <div class="overflow-y-auto" style="height: 500px;">
+                                <!-- Conversation Item -->
+                                <div class="p-4 border-b hover:bg-gray-50 cursor-pointer conversation-item active">
+                                    <div class="flex items-start space-x-3">
+                                        <img src="https://picsum.photos/seed/student9/40/40.jpg" alt="Student" class="w-10 h-10 rounded-full">
+                                        <div class="flex-1 min-w-0">
+                                            <div class="flex justify-between items-start">
+                                                <h4 class="text-sm font-medium text-gray-900 truncate">Alex Johnson</h4>
+                                                <span class="text-xs text-gray-500">2:30 PM</span>
+                                            </div>
+                                            <p class="text-sm text-gray-500 truncate">Hi, I have a question about JavaScript assignment...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Conversation Item -->
+                                <div class="p-4 border-b hover:bg-gray-50 cursor-pointer conversation-item">
+                                    <div class="flex items-start space-x-3">
+                                        <img src="https://picsum.photos/seed/student10/40/40.jpg" alt="Student" class="w-10 h-10 rounded-full">
+                                        <div class="flex-1 min-w-0">
+                                            <div class="flex justify-between items-start">
+                                                <h4 class="text-sm font-medium text-gray-900 truncate">Emma Davis</h4>
+                                                <span class="text-xs text-gray-500">Yesterday</span>
+                                            </div>
+                                            <p class="text-sm text-gray-500 truncate">Thank you for the feedback on my project!</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Conversation Item -->
+                                <div class="p-4 border-b hover:bg-gray-50 cursor-pointer conversation-item">
+                                    <div class="flex items-start space-x-3">
+                                        <img src="https://picsum.photos/seed/support/40/40.jpg" alt="Support" class="w-10 h-10 rounded-full">
+                                        <div class="flex-1 min-w-0">
+                                            <div class="flex justify-between items-start">
+                                                <h4 class="text-sm font-medium text-gray-900 truncate">EduMaster Support</h4>
+                                                <span class="text-xs text-gray-500">2 days ago</span>
+                                            </div>
+                                            <p class="text-sm text-gray-500 truncate">Your payment has been processed successfully...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Chat Window -->
+                        <div class="lg:col-span-2 bg-white rounded-xl shadow-sm overflow-hidden flex flex-col">
+                            <!-- Chat Header -->
+                            <div class="p-4 border-b flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://picsum.photos/seed/student9/40/40.jpg" alt="Student" class="w-10 h-10 rounded-full">
+                                    <div>
+                                        <h4 class="text-sm font-medium text-gray-900">Alex Johnson</h4>
+                                        <p class="text-xs text-gray-500">Active 2 hours ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                        <i class="fas fa-phone text-gray-600"></i>
+                                    </button>
+                                    <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                        <i class="fas fa-video text-gray-600"></i>
+                                    </button>
+                                    <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                        <i class="fas fa-ellipsis-v text-gray-600"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Chat Messages -->
+                            <div class="flex-1 p-4 overflow-y-auto bg-gray-50">
+                                <!-- Received Message -->
+                                <div class="mb-4 flex items-start">
+                                    <img src="https://picsum.photos/seed/student9/40/40.jpg" alt="Student" class="w-8 h-8 rounded-full mr-3">
+                                    <div>
+                                        <div class="bg-white p-3 rounded-lg shadow-sm max-w-md">
+                                            <p class="text-sm text-gray-800">Hi, I have a question about JavaScript assignment. I'm having trouble with closure concept.</p>
+                                        </div>
+                                        <p class="text-xs text-gray-500 mt-1">2:30 PM</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Sent Message -->
+                                <div class="mb-4 flex items-start justify-end">
+                                    <div>
+                                        <div class="bg-indigo-600 text-white p-3 rounded-lg shadow-sm max-w-md">
+                                            <p class="text-sm">Hi Alex! I'd be happy to help. Closures can be tricky at first. Let me explain with an example.</p>
+                                        </div>
+                                        <p class="text-xs text-gray-500 mt-1 text-right">2:35 PM</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Received Message -->
+                                <div class="mb-4 flex items-start">
+                                    <img src="https://picsum.photos/seed/student9/40/40.jpg" alt="Student" class="w-8 h-8 rounded-full mr-3">
+                                    <div>
+                                        <div class="bg-white p-3 rounded-lg shadow-sm max-w-md">
+                                            <p class="text-sm text-gray-800">That would be great! Thank you so much.</p>
+                                        </div>
+                                        <p class="text-xs text-gray-500 mt-1">2:40 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Chat Input -->
+                            <div class="p-4 border-t">
+                                <div class="flex items-center space-x-2">
+                                    <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                        <i class="fas fa-paperclip text-gray-600"></i>
+                                    </button>
+                                    <input type="text" placeholder="Type a message..." class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:border-indigo-500">
+                                    <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                        <i class="fas fa-smile text-gray-600"></i>
+                                    </button>
+                                    <button class="bg-indigo-600 text-white p-2 rounded-lg hover:bg-indigo-700 transition">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Company Portfolio -->
+                <div id="portfolio" class="page-content hidden">
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">Company Portfolio</h2>
+                        <p class="text-gray-600">Showcase your company's expertise and achievements</p>
+                    </div>
+                    
+                    <!-- Company Info -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm mb-6">
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div class="w-full md:w-1/3">
+                                <img src="https://picsum.photos/seed/company-logo/300/300.jpg" alt="Company Logo" class="w-full rounded-lg">
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">TechEdu Solutions</h3>
+                                <p class="text-gray-600 mb-4">Leading provider of technology education and training solutions for enterprises and individuals worldwide.</p>
+                                
+                                <div class="grid grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <p class="text-sm text-gray-500">Founded</p>
+                                        <p class="font-medium">2015</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500">Headquarters</p>
+                                        <p class="font-medium">San Francisco, CA</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500">Employees</p>
+                                        <p class="font-medium">150+</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500">Courses</p>
+                                        <p class="font-medium">50+</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex gap-2">
+                                    <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                                        <i class="fas fa-edit mr-1"></i> Edit Profile
+                                    </button>
+                                    <button class="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-50 transition">
+                                        <i class="fas fa-share-alt mr-1"></i> Share
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Company Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-xl p-6 shadow-sm text-center">
+                            <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-users text-indigo-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">10,000+</h3>
+                            <p class="text-sm text-gray-600">Students Trained</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-6 shadow-sm text-center">
+                            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-building text-green-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">200+</h3>
+                            <p class="text-sm text-gray-600">Corporate Clients</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-6 shadow-sm text-center">
+                            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-globe text-purple-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">30+</h3>
+                            <p class="text-sm text-gray-600">Countries</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-6 shadow-sm text-center">
+                            <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-award text-yellow-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">15</h3>
+                            <p class="text-sm text-gray-600">Industry Awards</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Featured Courses -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm mb-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Featured Courses</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="border rounded-lg overflow-hidden hover:shadow-md transition portfolio-card">
+                                <img src="https://picsum.photos/seed/portfolio-course1/400/200.jpg" alt="Course" class="w-full h-40 object-cover">
+                                <div class="p-4">
+                                    <h4 class="font-semibold text-gray-800 mb-1">Full Stack Development</h4>
+                                    <p class="text-sm text-gray-600 mb-3">Comprehensive full stack web development program</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-sm font-semibold text-indigo-600">$299</span>
+                                        <div class="flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-users mr-1"></i>
+                                            <span>1,234 enrolled</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="border rounded-lg overflow-hidden hover:shadow-md transition portfolio-card">
+                                <img src="https://picsum.photos/seed/portfolio-course2/400/200.jpg" alt="Course" class="w-full h-40 object-cover">
+                                <div class="p-4">
+                                    <h4 class="font-semibold text-gray-800 mb-1">Cloud Architecture</h4>
+                                    <p class="text-sm text-gray-600 mb-3">Design and deploy scalable cloud solutions</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-sm font-semibold text-indigo-600">$399</span>
+                                        <div class="flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-users mr-1"></i>
+                                            <span>856 enrolled</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="border rounded-lg overflow-hidden hover:shadow-md transition portfolio-card">
+                                <img src="https://picsum.photos/seed/portfolio-course3/400/200.jpg" alt="Course" class="w-full h-40 object-cover">
+                                <div class="p-4">
+                                    <h4 class="font-semibold text-gray-800 mb-1">AI & Machine Learning</h4>
+                                    <p class="text-sm text-gray-600 mb-3">Master AI concepts and machine learning algorithms</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-sm font-semibold text-indigo-600">$499</span>
+                                        <div class="flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-users mr-1"></i>
+                                            <span>642 enrolled</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonials -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Client Testimonials</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="border rounded-lg p-4">
+                                <div class="flex items-center mb-3">
+                                    <img src="https://picsum.photos/seed/client1/50/50.jpg" alt="Client" class="w-12 h-12 rounded-full mr-3">
+                                    <div>
+                                        <h4 class="font-medium text-gray-800">John Smith</h4>
+                                        <p class="text-sm text-gray-500">CEO, TechCorp</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 italic">"TechEdu Solutions transformed our team's capabilities with their customized training programs. Highly recommended!"</p>
+                                <div class="flex text-yellow-400 mt-3">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="border rounded-lg p-4">
+                                <div class="flex items-center mb-3">
+                                    <img src="https://picsum.photos/seed/client2/50/50.jpg" alt="Client" class="w-12 h-12 rounded-full mr-3">
+                                    <div>
+                                        <h4 class="font-medium text-gray-800">Sarah Johnson</h4>
+                                        <p class="text-sm text-gray-500">CTO, InnovateTech</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 italic">"The quality of instructors and course content exceeded our expectations. Our team's productivity has increased significantly."</p>
+                                <div class="flex text-yellow-400 mt-3">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Certificates Page -->
+                <div id="certificates" class="page-content hidden">
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">My Certificates</h2>
+                        <p class="text-gray-600">View and download your earned certificates</p>
+                    </div>
+                    
+                    <!-- Certificate Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+                            <div class="certificate-bg h-48 relative">
+                                <div class="certificate-overlay h-full p-6 flex flex-col justify-center">
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Certificate of Completion</h3>
+                                    <p class="text-lg text-gray-700 mb-1">Advanced JavaScript Patterns</p>
+                                    <p class="text-sm text-gray-600">Issued on October 15, 2023</p>
+                                </div>
+                            </div>
+                            <div class="p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-sm text-gray-600">Certificate ID</p>
+                                    <p class="text-xs font-mono text-gray-500">EDU-2023-15-ABCD1234</p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                                        <i class="fas fa-download mr-1"></i> Download
+                                    </button>
+                                    <button class="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-50 transition">
+                                        <i class="fas fa-share-alt mr-1"></i> Share
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+                            <div class="certificate-bg h-48 relative">
+                                <div class="certificate-overlay h-full p-6 flex flex-col justify-center">
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Certificate of Completion</h3>
+                                    <p class="text-lg text-gray-700 mb-1">UI/UX Design Fundamentals</p>
+                                    <p class="text-sm text-gray-600">Issued on September 28, 2023</p>
+                                </div>
+                            </div>
+                            <div class="p-4 flex justify-between items-center">
+                                <div>
+                                    <p class="text-sm text-gray-600">Certificate ID</p>
+                                    <p class="text-xs font-mono text-gray-500">EDU-2023-28-EFGH5678</p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                                        <i class="fas fa-download mr-1"></i> Download
+                                    </button>
+                                    <button class="border border-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-50 transition">
+                                        <i class="fas fa-share-alt mr-1"></i> Share
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Certificate Verification -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm mt-8">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Verify Certificate</h3>
+                        <p class="text-gray-600 mb-4">Enter a certificate ID to verify its authenticity</p>
+                        <div class="flex gap-4">
+                            <input type="text" placeholder="Enter certificate ID" class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:border-indigo-500">
+                            <button class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition">
+                                Verify
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Chat Widget -->
+    <div class="chat-container">
+        <button id="chatToggle" class="chat-fab">
+            <i class="fas fa-comments text-xl"></i>
+            <span class="support-badge">24/7</span>
+        </button>
+        
+        <div id="chatWidget" class="chat-widget">
+            <div class="chat-header">
+                <div class="flex items-center">
+                    <img src="https://picsum.photos/seed/support-agent/40/40.jpg" alt="Support" class="w-8 h-8 rounded-full mr-3">
+                    <div>
+                        <h4 class="font-medium">EduMaster Support</h4>
+                        <p class="text-xs opacity-90">We typically reply in minutes</p>
+                    </div>
+                </div>
+                <button id="closeChat" class="text-white hover:bg-white hover:bg-opacity-20 rounded-full p-1">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="chatMessages" class="chat-messages">
+                <div class="chat-bubble received">
+                    <p>Hi there! Welcome to EduMaster Support. How can I help you today?</p>
+                    <div class="chat-timestamp">Just now</div>
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <input id="chatInput" type="text" placeholder="Type your message..." class="chat-input">
+                <button id="sendMessage" class="chat-send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Course Player Modal -->
+    <div id="coursePlayer" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center h-full p-4">
+            <div class="bg-white rounded-xl w-full max-w-5xl max-h-[90vh] overflow-hidden">
+                <div class="flex justify-between items-center p-4 border-b">
+                    <h3 class="text-xl font-semibold text-gray-800">Advanced JavaScript - Lesson 5</h3>
+                    <button id="closePlayer" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="flex flex-col lg:flex-row h-[calc(90vh-70px)]">
+                    <!-- Video Player -->
+                    <div class="lg:w-2/3 bg-black relative">
+                        <img src="https://picsum.photos/seed/video1/800/450.jpg" alt="Video" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <button class="w-16 h-16 bg-white bg-opacity-80 rounded-full flex items-center justify-center hover:bg-opacity-100 transition">
+                                <i class="fas fa-play text-gray-800 text-xl ml-1"></i>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                            <div class="w-full bg-gray-600 rounded-full h-1">
+                                <div class="bg-white h-1 rounded-full" style="width: 35%"></div>
+                            </div>
+                            <div class="flex justify-between text-white text-sm mt-2">
+                                <span>12:34</span>
+                                <span>35:42</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Course Content -->
+                    <div class="lg:w-1/3 p-4 overflow-y-auto">
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Lesson Content</h4>
+                            <p class="text-sm text-gray-600">Understanding advanced JavaScript patterns including closures, prototypes, and module patterns.</p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h5 class="font-medium text-gray-800 mb-2">Lesson Outline</h5>
+                            <ul class="space-y-2 text-sm text-gray-600">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-0.5"></i>
+                                    <span>Introduction to closures</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mr-2 mt-0.5"></i>
+                                    <span>Practical closure examples</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-gray-300 mr-2 mt-0.5"></i>
+                                    <span>Prototype-based inheritance</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-gray-300 mr-2 mt-0.5"></i>
+                                    <span>Module patterns</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-circle text-gray-300 mr-2 mt-0.5"></i>
+                                    <span>Best practices</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h5 class="font-medium text-gray-800 mb-2">Resources</h5>
+                            <div class="space-y-2">
+                                <a href="#" class="flex items-center text-sm text-indigo-600 hover:text-indigo-700">
+                                    <i class="fas fa-file-pdf mr-2"></i> Lesson Slides
+                                </a>
+                                <a href="#" class="flex items-center text-sm text-indigo-600 hover:text-indigo-700">
+                                    <i class="fas fa-code mr-2"></i> Code Examples
+                                </a>
+                                <a href="#" class="flex items-center text-sm text-indigo-600 hover:text-indigo-700">
+                                    <i class="fas fa-link mr-2"></i> Additional Reading
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h5 class="font-medium text-gray-800 mb-2">Discussion</h5>
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <p class="text-sm text-gray-600 mb-2">Have questions about this lesson? Join the discussion!</p>
+                                <button class="text-sm text-indigo-600 hover:text-indigo-700 font-medium">
+                                    View Discussion (12 comments)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Login functionality
+        const studentTab = document.getElementById('studentTab');
+        const mentorTab = document.getElementById('mentorTab');
+        const studentLoginForm = document.getElementById('studentLoginForm');
+        const mentorLoginForm = document.getElementById('mentorLoginForm');
+        const loginPage = document.getElementById('loginPage');
+        const mainApp = document.getElementById('mainApp');
+        const studentLoginBtn = document.getElementById('studentLoginBtn');
+        const mentorLoginBtn = document.getElementById('mentorLoginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userRole = document.getElementById('userRole');
+        const studentSidebar = document.getElementById('studentSidebar');
+        const mentorSidebar = document.getElementById('mentorSidebar');
+        
+        // Switch between student and mentor login tabs
+        studentTab.addEventListener('click', function() {
+            this.classList.add('bg-white', 'shadow-sm', 'text-indigo-600');
+            this.classList.remove('text-gray-600');
+            mentorTab.classList.remove('bg-white', 'shadow-sm', 'text-indigo-600');
+            mentorTab.classList.add('text-gray-600');
+            
+            studentLoginForm.classList.remove('hidden');
+            mentorLoginForm.classList.add('hidden');
+        });
+        
+        mentorTab.addEventListener('click', function() {
+            this.classList.add('bg-white', 'shadow-sm', 'text-indigo-600');
+            this.classList.remove('text-gray-600');
+            studentTab.classList.remove('bg-white', 'shadow-sm', 'text-indigo-600');
+            studentTab.classList.add('text-gray-600');
+            
+            mentorLoginForm.classList.remove('hidden');
+            studentLoginForm.classList.add('hidden');
+        });
+        
+        // Student login
+        studentLoginBtn.addEventListener('click', function() {
+            loginPage.classList.add('hidden');
+            mainApp.classList.remove('hidden');
+            userRole.textContent = 'Student';
+            studentSidebar.classList.remove('hidden');
+            mentorSidebar.classList.add('hidden');
+            
+            // Show student dashboard by default
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.add('hidden');
+            });
+            document.getElementById('dashboard').classList.remove('hidden');
+        });
+        
+        // Mentor login
+        mentorLoginBtn.addEventListener('click', function() {
+            loginPage.classList.add('hidden');
+            mainApp.classList.remove('hidden');
+            userRole.textContent = 'Mentor';
+            mentorSidebar.classList.remove('hidden');
+            studentSidebar.classList.add('hidden');
+            
+            // Show mentor dashboard by default
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.add('hidden');
+            });
+            document.getElementById('mentorDashboard').classList.remove('hidden');
+        });
+        
+        // Logout
+        logoutBtn.addEventListener('click', function() {
+            mainApp.classList.add('hidden');
+            loginPage.classList.remove('hidden');
+        });
+        
+        // Initialize Chart.js for Mentor Dashboard
+        const mentorChartCtx = document.getElementById('mentorChart');
+        if (mentorChartCtx) {
+            new Chart(mentorChartCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Student Engagement',
+                        data: [65, 78, 90, 81, 86, 55, 70],
+                        backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                        borderColor: 'rgba(99, 102, 241, 1)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Initialize Chart.js for Earnings Page
+        const earningsChartCtx = document.getElementById('earningsChart');
+        if (earningsChartCtx) {
+            new Chart(earningsChartCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+                    datasets: [{
+                        label: 'Earnings',
+                        data: [2200, 2800, 3200, 2900, 3500, 3800, 3600, 4200, 3900, 3842],
+                        backgroundColor: 'rgba(99, 102, 241, 0.7)',
+                        borderColor: 'rgba(99, 102, 241, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + value;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Sidebar toggle for mobile
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            if (studentSidebar.classList.contains('hidden')) {
+                mentorSidebar.classList.toggle('-translate-x-full');
+            } else {
+                studentSidebar.classList.toggle('-translate-x-full');
+            }
+        });
+        
+        // Profile dropdown
+        document.getElementById('profileDropdown').addEventListener('click', function() {
+            document.getElementById('profileMenu').classList.toggle('hidden');
+            document.getElementById('accountSwitcherDropdown').classList.remove('active');
+        });
+        
+        // Account switcher
+        document.getElementById('accountSwitcher').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('accountSwitcherDropdown').classList.toggle('active');
+            document.getElementById('profileMenu').classList.add('hidden');
+        });
+        
+        // Account switcher options
+        document.querySelectorAll('.account-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // In a real app, this would switch user account
+                // For demo purposes, we'll just show an alert
+                const accountType = this.querySelector('.account-option-name').textContent;
+                alert(`Switching to ${accountType}...`);
+                
+                // Close dropdown
+                document.getElementById('accountSwitcherDropdown').classList.remove('active');
+            });
+        });
+        
+        // Notifications
+        document.getElementById('notificationBtn').addEventListener('click', function() {
+            document.getElementById('notificationDropdown').classList.toggle('active');
+            document.getElementById('accountSwitcherDropdown').classList.remove('active');
+            document.getElementById('profileMenu').classList.add('hidden');
+        });
+        
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(event) {
+            const profileDropdown = document.getElementById('profileDropdown');
+            const profileMenu = document.getElementById('profileMenu');
+            const notificationDropdown = document.getElementById('notificationDropdown');
+            const accountSwitcherDropdown = document.getElementById('accountSwitcherDropdown');
+            
+            if (!profileDropdown.contains(event.target) && !profileMenu.contains(event.target) && 
+                !notificationDropdown.contains(event.target) && !accountSwitcherDropdown.contains(event.target)) {
+                profileMenu.classList.add('hidden');
+                notificationDropdown.classList.remove('active');
+                accountSwitcherDropdown.classList.remove('active');
+            }
+        });
+        
+        // Page navigation
+        document.querySelectorAll('.sidebar-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Get the target page
+                const page = this.getAttribute('data-page');
+                
+                // Hide all pages
+                document.querySelectorAll('.page-content').forEach(p => {
+                    p.classList.add('hidden');
+                });
+                
+                // Show the selected page
+                document.getElementById(page).classList.remove('hidden');
+                
+                // Close mobile sidebar
+                if (window.innerWidth < 1024) {
+                    if (studentSidebar.classList.contains('hidden')) {
+                        mentorSidebar.classList.add('-translate-x-full');
+                    } else {
+                        studentSidebar.classList.add('-translate-x-full');
+                    }
+                }
+            });
+        });
+        
+        // Tab functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // Update button styles
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('text-indigo-600', 'border-b-2', 'border-indigo-600');
+                    b.classList.add('text-gray-600');
+                });
+                
+                this.classList.remove('text-gray-600');
+                this.classList.add('text-indigo-600', 'border-b-2', 'border-indigo-600');
+                
+                // Show/hide tab content
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Course Player Modal
+        document.querySelectorAll('.course-card button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.textContent.includes('Continue')) {
+                    document.getElementById('coursePlayer').classList.remove('hidden');
+                }
+            });
+        });
+        
+        document.getElementById('closePlayer').addEventListener('click', function() {
+            document.getElementById('coursePlayer').classList.add('hidden');
+        });
+        
+        // Chat Widget
+        const chatToggle = document.getElementById('chatToggle');
+        const chatWidget = document.getElementById('chatWidget');
+        const closeChat = document.getElementById('closeChat');
+        const chatInput = document.getElementById('chatInput');
+        const sendMessage = document.getElementById('sendMessage');
+        const chatMessages = document.getElementById('chatMessages');
+        
+        chatToggle.addEventListener('click', function() {
+            chatWidget.classList.toggle('active');
+        });
+        
+        closeChat.addEventListener('click', function() {
+            chatWidget.classList.remove('active');
+        });
+        
+        // Send message function
+        function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (message) {
+                // Add user message
+                const userMessage = document.createElement('div');
+                userMessage.className = 'chat-bubble sent';
+                userMessage.innerHTML = `
+                    <p>${message}</p>
+                    <div class="chat-timestamp">Just now</div>
+                `;
+                chatMessages.appendChild(userMessage);
+                
+                // Clear input
+                chatInput.value = '';
+                
+                // Scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                
+                // Simulate support response
+                setTimeout(() => {
+                    const supportMessage = document.createElement('div');
+                    supportMessage.className = 'chat-bubble received';
+                    supportMessage.innerHTML = `
+                        <p>Thank you for your message. Our support team will get back to you shortly.</p>
+                        <div class="chat-timestamp">Just now</div>
+                    `;
+                    chatMessages.appendChild(supportMessage);
+                    
+                    // Scroll to bottom
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+            }
+        }
+        
+        sendMessage.addEventListener('click', sendChatMessage);
+        
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendChatMessage();
+            }
+        });
+        
+        // Open chat when clicking on Messages in sidebar
+        document.querySelectorAll('.sidebar-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (this.getAttribute('data-page') === 'messages') {
+                    // Open chat widget after a short delay to allow page to render
+                    setTimeout(() => {
+                        chatWidget.classList.add('active');
+                    }, 300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
